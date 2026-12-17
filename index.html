@@ -296,7 +296,7 @@ const arm=(w,h,t,o={})=>{const r=Math.min(w/2-52,h/2-28),cx=w/2,cy=h/2,m=mod(t),
 const tF=fig('t-f',(w,h)=>arm(w,h,W.t,{twin:1}));
 const ref=()=>{const t=W.t,m=mod(t),q=quad(m);$('t-s').value=t;$('t-o').textContent=mi(t)+'°';const s=[];
  if(t!==m){const n=(m-t)/360;s.push(T`${n>0?'Add':'Subtract'} ${Math.abs(n)===1?'one full turn':Math.abs(n)+' full turns'}: $${t}\dg${n>0?'+':'-'}${Math.abs(n)*360}\dg=${m}\dg$`)}
- if(q){s.push(T`${m}° is in quadrant ${QN[q]}: $${refStep(m)}$`,T`Sine is ${q<3?'positive':'negative'} there: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${q<3?'':'-'}\sin ${refA(m)}\dg\approx ${f(sin(m),4)}$`,`${mod(180-m)}° has the same sine.`)}else s.push(T`${m}° is on an axis, so read the height directly: $\sin ${m}\dg=${exact(m)}$`);
+ if(q){s.push(T`${m}° is in quadrant ${QN[q]}: $${refStep(m)}$`,T`Sine is ${q<3?'positive':'negative'} there: $\sin ${t<0?T`(${t}\dg)`:t+T`\dg`}=${q<3?'':'-'}\sin ${refA(m)}\dg\approx ${f(sin(m),4)}$`,`${mod(180-m)}° has the same sine.`)}else s.push(T`${m}° is on an axis, so read the height directly: $\sin ${m}\dg=${exact(m)}$`);
  steps('t-w',s);tF()};
 bind('t-s','t',ref);chips('t-c',[130,320,500,-60].map(v=>[mi(v)+'°',v]),v=>{W.t=v;ref()});
 
@@ -305,8 +305,8 @@ const sp=(id,A,bl,ol,hl)=>fig(id,(w,h)=>{const s=A===60?(h-60)/1.75:(h-60)/1.15,
 sp('s1',60,'1','√3','2');sp('s2',45,'1','1','√2');
 const SA=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
 const exSteps=t=>{const m=mod(t),q=quad(m),s=[];if(t!==m)s.push(T`Find the coterminal angle: $${t}\dg${m>t?'+':'-'}360\dg=${m}\dg$`);
- if(!q)return s.concat(T`${m}° is on an axis. The point on the circle of radius 1 is $(${Math.round(cos(m))+0},${Math.round(sin(m))+0})$.`,T`Sine is the $y$-coordinate: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`);
- return s.concat(`${m}° is in quadrant ${QN[q]}, so sine is ${q<3?'positive':'negative'}.`,T`Reference angle: $${refStep(m)}$`,T`Use the ${refA(m)===45?'45-45-90':'30-60-90'} triangle: $\sin ${refA(m)}\dg=${EX[refA(m)]}$`,T`Attach the sign: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`)};
+ if(!q)return s.concat(T`${m}° is on an axis. The point on the circle of radius 1 is $(${Math.round(cos(m))+0},${Math.round(sin(m))+0})$.`,T`Sine is the $y$-coordinate: $\sin ${t<0?T`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`);
+ return s.concat(`${m}° is in quadrant ${QN[q]}, so sine is ${q<3?'positive':'negative'}.`,T`Reference angle: $${refStep(m)}$`,T`Use the ${refA(m)===45?'45-45-90':'30-60-90'} triangle: $\sin ${refA(m)}\dg=${EX[refA(m)]}$`,T`Attach the sign: $\sin ${t<0?T`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`)};
 const eF=fig('e-f',(w,h)=>arm(w,h,W.e));
 const ex=()=>{steps('e-w',exSteps(W.e));[...$('e-c').children].forEach((b,i)=>b.setAttribute('aria-pressed',SA[i]===W.e));eF()};
 chips('e-c',SA.map(v=>[v+'°',v]),v=>{W.e=v;ex()});
@@ -387,7 +387,7 @@ ref:{n:'Reference angles',g(r){const v=r.i(0,4);let t;do t=r.i(95,355);while(t%9
  if(v===3){const m=r.i(5,355),k=r.p([-2,-1,1,2]),b=m+360*k;return{q:`Find the angle between 0° and 360° that is coterminal with ${mi(b)}°.`,type:'num',ans:m,unit:'°',tol:.01,steps:['Coterminal angles differ by whole turns of 360°.',T`${k>0?'Subtract':'Add'} ${Math.abs(k)===1?'one turn':'two turns'}: <strong>$${b}\dg${k>0?'-':'+'}${360*Math.abs(k)}\dg=${m}\dg$</strong>`]}}
  const s=sin(t)>0;return{q:T`Without a calculator, is $\sin ${t}\dg$ positive or negative?`,type:'pick',opts:['Positive','Negative'],ans:s?0:1,steps:[`${t}° is in quadrant ${QN[q]}.`,`Points there are ${s?'above':'below'} the <i>x</i>-axis, so <i>y</i> is ${s?'positive':'negative'}.`,T`<strong>$\sin ${t}\dg$ is ${s?'positive':'negative'}.</strong>`],sol:sk(arm(280,190,t))}}},
 
-exact:{n:'Exact values',g(r){let t=r.p(r.i(0,5)?SA.filter(a=>a%90):[90,180,270]),z=r.i(0,3);if(z===0)t+=360;if(z===1)t-=360;return{q:T`Find the exact value of $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}$.`,type:'exact',ans:+sin(t).toFixed(12),tex:exact(t),steps:exSteps(t),sol:sk(arm(280,190,t))}}},
+exact:{n:'Exact values',g(r){let t=r.p(r.i(0,5)?SA.filter(a=>a%90):[90,180,270]),z=r.i(0,3);if(z===0)t+=360;if(z===1)t-=360;return{q:T`Find the exact value of $\sin ${t<0?T`(${t}\dg)`:t+T`\dg`}$.`,type:'exact',ans:+sin(t).toFixed(12),tex:exact(t),steps:exSteps(t),sol:sk(arm(280,190,t))}}},
 
 solve:{n:'Equations',g(r){const v=r.i(0,9),dom=` for ${opt}`;
  const fin=(q,pre,k,kt,R0,ex0)=>{const p=k>0,a=p?R0:180+R0,b=p?180-R0:360-R0,g=x=>ex0?x+T`\dg`:f(x,2)+T`\dg`;return{q,type:'set',ans:[a,b],tol:ex0?.01:.6,steps:[...pre,ex0?T`Since $\sin ${R0}\dg=${kt.replace('-','')}$, $\theta_R=${R0}\dg$.`:T`Reference angle, using the positive value: $\theta_R=\sin^{-1}(${f(Math.abs(k),4).replace(/0+$/,'')})\approx ${f(R0,2)}\dg$`,`Sine is ${p?'positive in quadrants I and II':'negative in quadrants III and IV'}.`,p?T`$${g(R0)}$ and $180\dg-${g(R0)}=${g(b)}$`:T`$180\dg+${g(R0)}=${g(a)}$ and $360\dg-${g(R0)}=${g(b)}$`,ex0?T`<strong>$\theta=${a}\dg$ or $${b}\dg$</strong>`:T`<strong>$\theta\approx ${f(a,0)}\dg$ or $${f(b,0)}\dg$</strong>`],sol:sk(arm(280,190,Math.round(a),{twin:1}))}};
