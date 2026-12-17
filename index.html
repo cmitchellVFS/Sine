@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Sine for Pre-Calc 11</title>
+<meta name="claude:search" content="An interactive lesson on sine for BC Pre-Calculus 11. Students drag a point around a circle, move sliders with live working, read worked examples, and generate unlimited practice questions with checked answers and step-by-step solutions. Covers right triangles, standard position, reference angles, exact values, sine equations, the sine law and the ambiguous case. Yellow and white, with large diagrams; a trig study guide and quiz generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Plan: protractor yellow leads, white paper supports, red always means sine / opposite / y, blue always means x. Yellow fields are for playing, pink fields are for practising. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15130f);--ink:light-dark(#1d1a14,#f6f0e0);--soft:light-dark(#5a5446,#b9b09a);--sun:light-dark(#ffcf33,#4a3a05);--play:light-dark(#fff1bd,#2b2410);--prac:light-dark(#ffe4e8,#361a21);--y:light-dark(#b3103c,#ff8ea4);--x:light-dark(#1746c7,#93baff);--on:light-dark(#fff,#2a0710);--line:light-dark(#1d1a1426,#f6f0e02e);--card:light-dark(#fff,#1d1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0 0 14px;text-wrap:balance}h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:66ch}.scroll{overflow-x:auto}a{color:inherit}.cy{color:var(--y)}.cx{color:var(--x)}.katex{font-size:1.1em}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:none;cursor:pointer}button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button.b{background:var(--y);border-color:var(--y);color:var(--on);font-weight:600}button.b:hover{filter:brightness(1.1)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--y);cursor:pointer}label{display:block}label b{font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+svg[id],.sk{display:block;width:100%}svg text{font:600 15px Lexend,system-ui,sans-serif;fill:var(--ink);stroke:none}svg .hit{cursor:grab;touch-action:none;fill:transparent;stroke:none}
+.l{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}.t{stroke-width:1.2;opacity:.45}.ly{stroke:var(--y);stroke-width:4}.lx{stroke:var(--x);stroke-width:4}.d{stroke-dasharray:5 6}.f{fill:color-mix(in srgb,var(--y) 16%,transparent)}.f2{fill:color-mix(in srgb,var(--x) 18%,transparent)}
+svg text.ty{fill:var(--y)}svg text.tx{fill:var(--x)}svg text.ts{font-weight:400;font-size:13px;fill:var(--soft)}.py{fill:var(--y)}.px{fill:var(--x)}.pi{fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="main">
+
+<style>
+.hero{background:var(--sun);padding-block:clamp(24px,3.5vw,48px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:center}
+#h-f{height:clamp(320px,44vw,520px)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:14px 0 6px}.read div{border-top:2px solid var(--ink);padding-top:6px;font-size:14px}.read b{display:block;font-size:clamp(20px,2.4vw,26px);line-height:1.35;min-height:44px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+nav{background:var(--ink);color:var(--bg);z-index:5}nav .scroll{display:flex;gap:4px;padding:0 max(5vw,12px);max-width:100%}nav a{flex:none;padding:12px 10px;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0}}
+</style>
+<header class="band hero"><div class="in">
+<div>
+<h1>Sine for <span style="white-space:nowrap">Pre-Calculus</span> 11</h1>
+<p>Put a point on a circle of radius 1 and turn it through an angle $\theta$. <strong>The sine of $\theta$ is the point's height above the centre</strong>, shown in red. Drag the point.</p>
+<div class="read" id="h-read"></div>
+<label for="h-s">Angle $\theta$</label><input type="range" id="h-s" min="0" max="360" step="1" value="50">
+<div class="row" id="h-c" style="margin-bottom:0"></div>
+</div>
+<svg id="h-f" role="img" aria-label="Circle of radius 1 with a rotating arm. The red line is the height of the point, which equals the sine of the angle."></svg>
+</div></header>
+<nav aria-label="Sections"><div class="scroll">
+<a href="#right">Right triangles</a><a href="#any">Any angle</a><a href="#reference">Reference angles</a><a href="#exact">Exact values</a><a href="#equations">Equations</a><a href="#law">Sine law</a><a href="#ambiguous">Ambiguous case</a><a href="#practice">Practice set</a><a href="#summary">Summary</a>
+</div></nav>
+
+<style>
+.play{background:var(--play);margin:26px 0;padding:clamp(16px,2.5vw,30px);border-radius:14px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(16px,2.5vw,36px);align-items:center}.play>svg{height:clamp(290px,34vw,400px)}.play>div>p{font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}.ex{border-top:2px solid var(--ink);padding-top:14px;margin-top:10px;margin-bottom:22px}
+ol.st{margin:0;padding:0;list-style:none;counter-reset:s}ol.st li{counter-increment:s;position:relative;padding:7px 0 7px 36px;overflow-wrap:anywhere}ol.st li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:24px;text-align:center}
+.watch{border:2px solid var(--y);border-radius:10px;padding:12px 16px;max-width:none;margin:0 0 24px}.watch b{color:var(--y)}
+.big{font-size:clamp(19px,2.6vw,27px);margin:18px 0}.intro{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);align-items:center}.intro .big{margin:0;display:grid;gap:22px;justify-items:center;font-size:clamp(22px,2.7vw,34px)}
+.quiz{background:var(--prac);border-radius:14px;padding:clamp(16px,2.5vw,28px)}.quiz .q{font-size:17px;max-width:72ch}.quiz .row{align-items:center;margin-bottom:8px}.quiz input{width:min(100%,230px);min-height:46px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);font-size:17px}.quiz .fb{min-height:26px;margin:4px 0 8px;font-weight:600;max-width:none}.quiz .sk{width:280px;max-width:100%;margin:4px 0 8px}.quiz .tp{font-size:14px;color:var(--soft);margin-bottom:4px}.quiz ol.st{margin-bottom:10px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,3vw,44px)}.quiz .ph{color:var(--soft);margin:0}.quiz .ph:not(:has(+ol:empty)){display:none}.quiz>div+div{border-left:2px solid var(--line);padding-left:clamp(20px,3vw,44px)}
+@media(max-width:820px){.play,.two,.intro,.quiz{grid-template-columns:minmax(0,1fr)}.intro .big{justify-items:start;margin:8px 0 14px}.quiz>div+div{border:0;padding:0}.quiz .ph{display:none}}
+</style>
+<section class="band" id="right"><div class="in">
+<h2>In a right triangle, sine compares two sides</h2>
+<div class="intro"><div><p>Pick an acute angle $\theta$. The <span class="cy">opposite</span> side is across from it. The hypotenuse is the longest side, across from the 90° angle. Sine is the first divided by the second, the SOH in SOH CAH TOA.</p>
+<p>The ratio depends only on the angle. Two right triangles with the same $\theta$ are similar, so scaling one up multiplies both sides by the same amount and the ratio stays put. Because the hypotenuse is always the longest side, the sine of an acute angle is always between 0 and 1.</p></div><p class="big">$\sin\theta=\dfrac{\Y{\text{opposite}}}{\text{hypotenuse}}$</p></div>
+<div class="play"><svg id="r-f" role="img" aria-label="Right triangle that changes with the sliders"></svg><div>
+<p>Change the hypotenuse and watch the ratio: it doesn't move. Now change the angle.</p>
+<label for="r-a">Angle $\theta$: <b id="r-ao"></b></label><input type="range" id="r-a" min="10" max="80" value="35">
+<label for="r-h">Hypotenuse: <b id="r-ho"></b></label><input type="range" id="r-h" min="3" max="12" step="0.5" value="10">
+<ol class="st" id="r-w"></ol></div></div>
+<div class="two">
+<div class="ex"><h3>Example: find a side</h3><p>A 6.5 m ladder leans on a wall at 70° to the ground. How high does it reach, to the nearest tenth of a metre?</p><ol class="st"><li>The ladder is the hypotenuse. The height $h$ is opposite the 70° angle.</li><li>Set up the ratio: $\sin 70\dg=\dfrac{\Y{h}}{6.5}$</li><li>Multiply both sides by 6.5: $\Y{h}=6.5\sin 70\dg$</li><li>Evaluate: $\Y{h}\approx 6.108$, so the ladder reaches about <strong>6.1 m</strong>.</li></ol></div>
+<div class="ex"><h3>Example: find an angle</h3><p>A ramp 4.8 m long rises 0.6 m. What angle does it make with the ground, to the nearest degree?</p><ol class="st"><li>The rise is opposite the angle, and the ramp is the hypotenuse.</li><li>Set up the ratio: $\sin\theta=\dfrac{\Y{0.6}}{4.8}=0.125$</li><li>Undo the sine with inverse sine: $\theta=\sin^{-1}(0.125)$</li><li>Evaluate: $\theta\approx 7.18\dg$, so the angle is about <strong>7°</strong>.</li></ol></div>
+</div>
+<p class="watch"><b>Check your calculator.</b> Pre-Calc 11 works in degrees. Type $\sin 30$: if you don't get 0.5, the calculator is in radian mode. Also, $\sin^{-1}$ means "the angle whose sine is", not $\dfrac{1}{\sin}$.</p>
+<div class="quiz" id="q-soh"></div>
+</div></section>
+
+<section class="band" id="any"><div class="in">
+<h2>For any angle, sine is <i>y</i> over <i>r</i></h2>
+<div class="intro"><div><p>A right triangle can't hold an angle of 90° or more, so we move to the coordinate plane. An angle in <strong>standard position</strong> has its vertex at the origin and its initial arm on the positive $x$-axis. It opens counterclockwise to the <strong>terminal arm</strong>.</p>
+<p>Choose any point $P(x,y)$ on the terminal arm, other than the origin. Its distance from the origin is $r$, which is always positive.</p>
+<p>In the first quadrant this matches opposite over hypotenuse. If $r=1$, then $\sin\theta=y$, which is the height you saw on the circle at the top of the page.</p></div><p class="big"><span>$r=\sqrt{\X{x}^2+\Y{y}^2}$</span><span>$\sin\theta=\dfrac{\Y{y}}{r}$</span></p></div>
+<div class="play"><svg id="p-f" role="img" aria-label="Coordinate grid with a movable point and its terminal arm"></svg><div>
+<p>Drag $P$ to any grid point. The working updates as you go.</p>
+<label for="p-x"><span class="cx">$x$</span>: <b id="p-xo"></b></label><input type="range" id="p-x" min="-8" max="8" value="-4">
+<label for="p-y"><span class="cy">$y$</span>: <b id="p-yo"></b></label><input type="range" id="p-y" min="-8" max="8" value="3">
+<ol class="st" id="p-w"></ol></div></div>
+<div class="two">
+<div class="ex"><h3>Example: from a point</h3><p>The point $P(-5,12)$ is on the terminal arm of $\theta$. Find the exact value of $\sin\theta$.</p><ol class="st"><li>Find $r$: $r=\sqrt{(-5)^2+12^2}=\sqrt{169}=13$</li><li>Use $\sin\theta=\dfrac{y}{r}$ with $y=12$.</li><li><strong>$\sin\theta=\dfrac{12}{13}$</strong></li><li>Check the sign: $P$ is in quadrant II, above the $x$-axis, so sine is positive.</li></ol></div>
+<div class="ex"><h3>Example: from another ratio</h3><p>$\cos\theta=\dfrac{2}{3}$ and $\theta$ is in quadrant IV. Find the exact value of $\sin\theta$.</p><ol class="st"><li>Since $\cos\theta=\dfrac{x}{r}$, take $x=2$ and $r=3$.</li><li>Find $y$: $y^2=r^2-x^2=9-4=5$, so $y=\pm\sqrt5$</li><li>In quadrant IV, $y$ is negative: $y=-\sqrt5$</li><li><strong>$\sin\theta=-\dfrac{\sqrt5}{3}$</strong></li></ol></div>
+</div>
+<p class="watch"><b>On an axis.</b> Angles of 0°, 90°, 180°, 270° and 360° are quadrantal: there is no triangle, but $\dfrac{y}{r}$ still works. That gives $\sin 0\dg=0$, $\sin 90\dg=1$, $\sin 180\dg=0$ and $\sin 270\dg=-1$.</p>
+<div class="quiz" id="q-point"></div>
+</div></section>
+
+<style>.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:22px 0}.rules div{background:var(--play);padding:14px 16px}.rules .neg{background:var(--prac)}.rules b{display:block;font-size:20px}.rules p{margin:0}@media(max-width:820px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band" id="reference"><div class="in">
+<h2>Every angle borrows its sine from an acute angle</h2>
+<p>The <strong>reference angle</strong> $\theta_R$ is the acute angle between the terminal arm and the $x$-axis. It gives the size of the sine. The quadrant gives the sign, because sine has the same sign as $y$: positive above the $x$-axis, negative below it.</p>
+<div class="rules"><div><b>Quadrant I</b><p>$\theta_R=\theta$</p><p>Sine is positive</p></div><div><b>Quadrant II</b><p>$\theta_R=180\dg-\theta$</p><p>Sine is positive</p></div><div class="neg"><b>Quadrant III</b><p>$\theta_R=\theta-180\dg$</p><p>Sine is negative</p></div><div class="neg"><b>Quadrant IV</b><p>$\theta_R=360\dg-\theta$</p><p>Sine is negative</p></div></div>
+<p><strong>Coterminal angles</strong> share a terminal arm, so they share a sine. Add or subtract 360° to find them. A negative angle turns clockwise.</p>
+<div class="play"><svg id="t-f" role="img" aria-label="Terminal arm with its reference angle and the other angle with the same sine"></svg><div>
+<p>Go past 360° or below 0° to see coterminal angles. The dashed arm is the other angle with the same sine.</p>
+<label for="t-s">Angle $\theta$: <b id="t-o"></b></label><input type="range" id="t-s" min="-360" max="720" value="215">
+<div class="row" id="t-c"></div>
+<ol class="st" id="t-w"></ol></div></div>
+<div class="two">
+<div class="ex"><h3>Example: between 0° and 360°</h3><p>Write $\sin 215\dg$ using its reference angle, then evaluate it to four decimal places.</p><ol class="st"><li>215° is between 180° and 270°, so it is in quadrant III.</li><li>Reference angle: $\theta_R=215\dg-180\dg=35\dg$</li><li>Sine is negative in quadrant III: $\sin 215\dg=-\sin 35\dg$</li><li><strong>$\sin 215\dg\approx -0.5736$</strong></li></ol></div>
+<div class="ex"><h3>Example: more than one turn</h3><p>Write $\sin 500\dg$ using its reference angle, then evaluate it to four decimal places.</p><ol class="st"><li>Subtract a full turn: $500\dg-360\dg=140\dg$, in quadrant II.</li><li>Reference angle: $\theta_R=180\dg-140\dg=40\dg$</li><li>Sine is positive in quadrant II: $\sin 500\dg=\sin 40\dg$</li><li><strong>$\sin 500\dg\approx 0.6428$</strong></li></ol></div>
+</div>
+<p class="watch"><b>Measure to the <i>x</i>-axis.</b> For 120°, the reference angle is 60°, not the 30° to the $y$-axis.</p>
+<div class="quiz" id="q-ref"></div>
+</div></section>
+
+<style>.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);margin:20px 0;align-items:end}.sp svg{height:230px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:center}th{text-align:center;font-weight:600}tr>:first-child{text-align:left}.tb{border-top:2px solid var(--ink)}@media(max-width:600px){.sp{grid-template-columns:minmax(0,1fr)}th,td{padding:10px 3px}.tb{font-size:14px}}</style>
+<section class="band" id="exact"><div class="in">
+<h2>Two triangles give you the exact values</h2>
+<p>Some angles have a sine you can write exactly, with no calculator. Cut an equilateral triangle with sides of 2 in half to get the 30-60-90 triangle. Cut a square with sides of 1 along its diagonal to get the 45-45-90 triangle.</p>
+<div class="sp"><svg id="s1" role="img" aria-label="30-60-90 triangle with sides 1, root 3 and 2"></svg><svg id="s2" role="img" aria-label="45-45-90 triangle with sides 1, 1 and root 2"></svg></div>
+<table class="tb"><tr><th>$\theta$</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr><tr><th>$\sin\theta$</th><td>$0$</td><td>$\dfrac12$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$1$</td></tr><tr><th>Pattern</th><td>$\dfrac{\sqrt0}{2}$</td><td>$\dfrac{\sqrt1}{2}$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$\dfrac{\sqrt4}{2}$</td></tr></table>
+<p style="margin-top:14px">For 45°, the triangle gives $\dfrac{1}{\sqrt2}$. Multiply top and bottom by $\sqrt2$ to rationalize it: $\dfrac{\sqrt2}{2}$.</p>
+<div class="play"><svg id="e-f" role="img" aria-label="Circle showing the chosen special angle"></svg><div>
+<p>Pick a special angle. Predict the exact value before you read the working.</p>
+<div class="row" id="e-c"></div><ol class="st" id="e-w"></ol></div></div>
+<div class="two">
+<div class="ex"><h3>Example: quadrant III</h3><p>Find the exact value of $\sin 240\dg$.</p><ol class="st"><li>240° is in quadrant III, so sine is negative.</li><li>Reference angle: $\theta_R=240\dg-180\dg=60\dg$</li><li>From the 30-60-90 triangle: $\sin 60\dg=\dfrac{\sqrt3}{2}$</li><li><strong>$\sin 240\dg=-\dfrac{\sqrt3}{2}$</strong></li></ol></div>
+<div class="ex"><h3>Example: a negative angle</h3><p>Find the exact value of $\sin(-210\dg)$.</p><ol class="st"><li>Add a full turn: $-210\dg+360\dg=150\dg$, in quadrant II.</li><li>Sine is positive there, and $\theta_R=180\dg-150\dg=30\dg$.</li><li>From the 30-60-90 triangle: $\sin 30\dg=\dfrac12$</li><li><strong>$\sin(-210\dg)=\dfrac12$</strong></li></ol></div>
+</div>
+<div class="quiz" id="q-exact"></div>
+</div></section>
+
+<section class="band" id="equations"><div class="in">
+<h2>Most sine equations have two answers</h2>
+<p>Solving $\sin\theta=k$ means finding every angle where the circle's height is $k$. A horizontal line usually crosses the circle twice, so for $0\dg\le\theta&lt;360\dg$ there are usually two solutions. Your calculator's $\sin^{-1}$ only gives you one.</p>
+<div class="play"><svg id="k-f" role="img" aria-label="Circle crossed by a horizontal line at height k"></svg><div>
+<p>Drag the line up and down. Try the top of the circle, then go past it.</p>
+<label for="k-s">Height $k$: <b id="k-o"></b></label><input type="range" id="k-s" min="-1.2" max="1.2" step="0.01" value="0.6">
+<div class="row" id="k-c"></div>
+<ol class="st" id="k-w"></ol></div></div>
+<div class="ex"><h3>The method</h3><ol class="st"><li>Rearrange to get $\sin\theta$ by itself.</li><li>Find the reference angle from the <strong>positive</strong> value: $\theta_R=\sin^{-1}|k|$. Use the special triangles if you can.</li><li>Choose the quadrants: I and II if $k$ is positive, III and IV if $k$ is negative.</li><li>Build the angles: $\theta_R$ and $180\dg-\theta_R$, or $180\dg+\theta_R$ and $360\dg-\theta_R$.</li><li>Check that each answer is in the domain you were given.</li></ol></div>
+<div class="two">
+<div class="ex"><h3>Example: exact answers</h3><p>Solve $2\sin\theta+\sqrt3=0$ for $0\dg\le\theta&lt;360\dg$.</p><ol class="st"><li>Isolate sine: $\sin\theta=-\dfrac{\sqrt3}{2}$</li><li>Since $\sin 60\dg=\dfrac{\sqrt3}{2}$, $\theta_R=60\dg$.</li><li>Sine is negative in quadrants III and IV.</li><li>$180\dg+60\dg=240\dg$ and $360\dg-60\dg=300\dg$</li><li><strong>$\theta=240\dg$ or $300\dg$</strong></li></ol></div>
+<div class="ex"><h3>Example: calculator answers</h3><p>Solve $5\sin\theta-2=1$ for $0\dg\le\theta&lt;360\dg$, to the nearest degree.</p><ol class="st"><li>Isolate sine: $5\sin\theta=3$, so $\sin\theta=0.6$</li><li>Reference angle: $\theta_R=\sin^{-1}(0.6)\approx 36.87\dg$</li><li>Sine is positive in quadrants I and II.</li><li>$36.87\dg$ and $180\dg-36.87\dg=143.13\dg$</li><li><strong>$\theta\approx 37\dg$ or $143\dg$</strong></li></ol></div>
+</div>
+<p class="watch"><b>When there aren't two.</b> If $k=1$ or $k=-1$, the line just touches the circle and there is one solution, 90° or 270°. If $k&gt;1$ or $k&lt;-1$, there is no solution. If $k=0$, the solutions are 0° and 180°.</p>
+<div class="quiz" id="q-solve"></div>
+</div></section>
+
+<section class="band" id="law"><div class="in">
+<h2>The sine law solves triangles with no right angle</h2>
+<div class="intro"><div><p>In any triangle, label each side with the lower-case letter of the angle across from it. Each side divided by the sine of its opposite angle gives the same number.</p>
+<p><strong>Why it works.</strong> Drop a height $h$ from $C$ to side $c$. It makes two right triangles: in one, $h=b\sin A$, and in the other, $h=a\sin B$. Both equal $h$, so $b\sin A=a\sin B$. Divide both sides by $\sin A\sin B$ to get $\dfrac{b}{\sin B}=\dfrac{a}{\sin A}$.</p></div><p class="big">$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$</p></div>
+<div class="play"><svg id="l-f" role="img" aria-label="Triangle ABC with its height drawn from C"></svg><div>
+<p>Change the triangle. The three ratios always agree.</p>
+<label for="l-a">Angle $A$: <b id="l-ao"></b></label><input type="range" id="l-a" min="20" max="120" value="48">
+<label for="l-b">Angle $B$: <b id="l-bo"></b></label><input type="range" id="l-b" min="20" max="120" value="67">
+<label for="l-c">Side $c$: <b id="l-co"></b></label><input type="range" id="l-c" min="4" max="20" value="12">
+<ol class="st" id="l-w"></ol></div></div>
+<p><strong>When to use it.</strong> You need one complete pair, an angle and its opposite side, plus one more side or angle. If you know two angles, find the third first, since the angles add to 180°. If you know two sides and the angle between them, or all three sides and no angles, there is no complete pair, so start with the cosine law.</p>
+<p>To find a side, put the sides on top. To find an angle, flip the law: $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}$. Either way, the unknown starts in a numerator.</p>
+<div class="two">
+<div class="ex"><h3>Example: find a side</h3><p>In $\triangle ABC$, $A=48\dg$, $B=67\dg$ and $a=12$ cm. Find $b$ to the nearest tenth.</p><ol class="st"><li>The complete pair is $A$ and $a$.</li><li>Set up: $\dfrac{b}{\sin 67\dg}=\dfrac{12}{\sin 48\dg}$</li><li>Multiply by $\sin 67\dg$: $b=\dfrac{12\sin 67\dg}{\sin 48\dg}$</li><li><strong>$b\approx 14.9$ cm</strong></li></ol></div>
+<div class="ex"><h3>Example: find an angle</h3><p>In $\triangle ABC$, $A=110\dg$, $a=15$ m and $b=9$ m. Find $B$ to the nearest degree.</p><ol class="st"><li>Set up: $\dfrac{\sin B}{9}=\dfrac{\sin 110\dg}{15}$</li><li>Multiply by 9: $\sin B=\dfrac{9\sin 110\dg}{15}\approx 0.5638$</li><li>$B=\sin^{-1}(0.5638)\approx 34.3\dg$</li><li>$A$ is already obtuse, so $B$ must be acute: <strong>$B\approx 34\dg$</strong></li></ol></div>
+</div>
+<div class="ex"><h3>Example: a distance you can't measure</h3><p>Two fire lookouts, A and B, are 8.0 km apart. Both see smoke at C. The angle at A between B and the smoke is 52°, and the angle at B between A and the smoke is 71°. How far is the smoke from A?</p><ol class="st"><li>Sketch it. The known side is $c=8.0$, so find its opposite angle: $C=180\dg-52\dg-71\dg=57\dg$</li><li>The distance from A to C is side $b$, opposite angle $B$: $\dfrac{b}{\sin 71\dg}=\dfrac{8.0}{\sin 57\dg}$</li><li>$b=\dfrac{8.0\sin 71\dg}{\sin 57\dg}\approx 9.019$</li><li>The smoke is about <strong>9.0 km</strong> from lookout A.</li></ol></div>
+<div class="quiz" id="q-law"></div>
+</div></section>
+
+<section class="band" id="ambiguous"><div class="in">
+<h2>Two sides and an angle can make 0, 1 or 2 triangles</h2>
+<p>This is the <strong>ambiguous case</strong>, or SSA: you know angle $A$, its opposite side $a$, and another side $b$. Picture side $a$ as a gate hinged at $C$. Whether it reaches the base, and how many times, depends on the height $h=b\sin A$.</p>
+<div class="play"><svg id="a-f" role="img" aria-label="Side a swings from C to meet the base at zero, one or two points"></svg><div>
+<p>Set the three measurements you know, or jump to a case.</p>
+<div class="row" id="a-c"></div>
+<label for="a-a">Angle $A$: <b id="a-ao"></b></label><input type="range" id="a-a" min="20" max="140" value="40">
+<label for="a-b">Side $b$: <b id="a-bo"></b></label><input type="range" id="a-b" min="5" max="14" step="0.5" value="11">
+<label for="a-s">Side $a$ (swings): <b id="a-so"></b></label><input type="range" id="a-s" min="2" max="18" step="0.5" value="8">
+</div></div>
+<div class="ex"><h3>Working for the triangle above</h3><ol class="st" id="a-w"></ol></div>
+<table class="tb"><tr><th>If $A$ is</th><th>and</th><th>you get</th></tr>
+<tr><td>acute</td><td>$a&lt;h$</td><td>no triangle: $a$ is too short</td></tr><tr><td>acute</td><td>$a=h$</td><td>one right triangle</td></tr><tr><td>acute</td><td>$h&lt;a&lt;b$</td><td><b>two triangles</b></td></tr><tr><td>acute</td><td>$a\ge b$</td><td>one triangle</td></tr><tr><td>obtuse or 90°</td><td>$a\le b$</td><td>no triangle</td></tr><tr><td>obtuse or 90°</td><td>$a&gt;b$</td><td>one triangle</td></tr></table>
+<p style="margin-top:16px"><strong>Where the second triangle comes from.</strong> $\sin B$ and $\sin(180\dg-B)$ are equal, so once you know $\sin B$, angle $B$ could be acute or obtuse. Try both, and keep the obtuse one only if it leaves room for a third angle.</p>
+<div class="two">
+<div class="ex"><h3>Example: two triangles</h3><p>In $\triangle ABC$, $A=40\dg$, $a=8$ cm and $b=11$ cm. Solve for every possible triangle.</p><ol class="st"><li>Compare: $h=11\sin 40\dg\approx 7.07$. Since $7.07&lt;8&lt;11$, there are two triangles.</li><li>$\sin B=\dfrac{11\sin 40\dg}{8}\approx 0.8838$</li><li>$B_1\approx 62.1\dg$ and $B_2=180\dg-62.1\dg=117.9\dg$</li><li>First triangle: $C_1=180\dg-40\dg-62.1\dg=77.9\dg$ and $c_1=\dfrac{8\sin 77.9\dg}{\sin 40\dg}\approx 12.2$ cm</li><li>Second triangle: $C_2=180\dg-40\dg-117.9\dg=22.1\dg$ and $c_2=\dfrac{8\sin 22.1\dg}{\sin 40\dg}\approx 4.7$ cm</li></ol></div>
+<div class="ex"><h3>Example: no triangle</h3><p>In $\triangle ABC$, $A=50\dg$, $a=6$ cm and $b=10$ cm. Solve the triangle, if it exists.</p><ol class="st"><li>Compare: $h=10\sin 50\dg\approx 7.66$</li><li>Side $a=6$ is shorter than $h$, so it can't reach the base.</li><li>The sine law agrees: $\sin B=\dfrac{10\sin 50\dg}{6}\approx 1.28$, and sine is never more than 1.</li><li><strong>No triangle exists.</strong></li></ol></div>
+</div>
+<p class="watch"><b>Spot it early.</b> Whenever you use the sine law to find an <em>angle</em>, ask whether the obtuse answer also works. Finding a side never has this problem.</p>
+<div class="quiz" id="q-amb"></div>
+</div></section>
+
+<style>
+#practice{background:var(--sun)}#set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}#set .quiz{background:var(--card);display:block}#set .quiz>div+div{border:0;padding:0}#set .ph{display:none}
+#score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:18px 0 4px}#score div{font-size:14px}#score b{display:block;font-size:18px}#score i{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}#score i::before{content:"";display:block;height:100%;width:var(--w);background:var(--y)}
+@media(max-width:900px){#set{grid-template-columns:minmax(0,1fr)}}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin-top:20px}.sum div{border-top:2px solid var(--ink);padding-top:12px}.sum p{margin-bottom:10px}@media(max-width:900px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sum{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="practice"><div class="in">
+<h2>Practice set</h2>
+<p>Six questions from the topics you choose. Every question comes with a full solution, and the numbers change each time. Press <strong>New set</strong> as often as you like.</p>
+<div class="row" id="tops" role="group" aria-label="Topics to include"></div>
+<button class="b" id="newset" type="button">New set</button>
+<div id="score" aria-label="Your results by topic"></div>
+<p style="font-size:14px;margin-top:10px">Results count every question on this page. A question counts as right if you solve it before opening the whole solution. <button id="reset" type="button" style="min-height:36px;padding:4px 12px;margin-left:6px">Reset results</button></p>
+<div id="set"></div>
+</div></section>
+
+<section class="band" id="summary"><div class="in">
+<h2>Summary</h2>
+<div class="sum">
+<div><h3>Definitions</h3><p>Right triangle: $\sin\theta=\dfrac{\text{opp}}{\text{hyp}}$</p><p>Any angle: $\sin\theta=\dfrac{y}{r}$, with $r=\sqrt{x^2+y^2}$</p><p>Always $-1\le\sin\theta\le1$</p></div>
+<div><h3>Size and sign</h3><p>The reference angle gives the size. The quadrant gives the sign.</p><p>Positive in I and II, negative in III and IV.</p><p>$\sin(180\dg-\theta)=\sin\theta$</p></div>
+<div><h3>Exact values</h3><p>$\sin30\dg=\dfrac12$</p><p>$\sin45\dg=\dfrac{\sqrt2}{2}$</p><p>$\sin60\dg=\dfrac{\sqrt3}{2}$</p></div>
+<div><h3>Solving $\sin\theta=k$</h3><p>$\theta_R=\sin^{-1}|k|$</p><p>$k&gt;0$: $\theta_R$ and $180\dg-\theta_R$</p><p>$k&lt;0$: $180\dg+\theta_R$ and $360\dg-\theta_R$</p></div>
+<div><h3>Sine law</h3><p>$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$</p><p>You need a complete pair: an angle and its opposite side.</p></div>
+<div><h3>Ambiguous case</h3><p>$h=b\sin A$, for acute $A$</p><p>Two triangles when $h&lt;a&lt;b$.</p><p>The second angle is $180\dg-B$.</p></div>
+</div>
+<p style="margin-top:30px">This page follows the sine parts of the trigonometry topic in BC's Pre-Calculus 11 curriculum. Radians, the graph of $y=\sin x$ and trig identities come in Pre-Calculus 12.</p>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=String.raw,rad=d=>d*Math.PI/180,sin=d=>Math.sin(rad(d)),cos=d=>Math.cos(rad(d)),asin=v=>Math.asin(v)*180/Math.PI;
+const f=(n,d=1)=>{const s=n.toFixed(d);return +s===0?s.replace('-',''):s},mod=d=>((d%360)+360)%360,mi=s=>String(s).replace('-','−');
+
+/* ---------- maths typesetting: text between dollar signs is TeX ---------- */
+const opts={throwOnError:false,trust:true,strict:false,macros:{'\\dg':'^{\\circ}','\\Y':'\\htmlClass{cy}{#1}','\\X':'\\htmlClass{cx}{#1}'}};
+const plain=t=>{let p;t=t.replace(/\\dg/g,'°').replace(/\\(Y|X|text)\{([^{}]*)\}/g,'$2').replace(/\\sqrt(\w)/g,'√$1');do{p=t;t=t.replace(/\\sqrt\{([^{}]*)\}/g,'√($1)').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)')}while(p!==t);
+ return t.replace(/\\dfrac(\d)(\d)/g,'$1/$2').replace(/\\theta/g,'θ').replace(/\\approx/g,'≈').replace(/\\le/g,'≤').replace(/\\ge/g,'≥').replace(/\\pm/g,'±').replace(/\\triangle/g,'△').replace(/\^\{-1\}/g,'⁻¹').replace(/\^2/g,'²').replace(/\\qquad/g,'   ').replace(/[\\{}]/g,'').replace(/</g,'&lt;')};
+const R=s=>s.replace(/\$([^$]+)\$([.,:;]?)/g,(m,t,p)=>{t=t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')+(p&&T`\text{${p}}`);return self.katex?katex.renderToString(t,opts):plain(t)});
+$('main').innerHTML=R($('main').innerHTML);
+const steps=(id,a)=>{$(id).innerHTML=a.map(s=>'<li>'+R(s)+'</li>').join('')};
+
+/* ---------- drawing helpers: angles in degrees, y up ---------- */
+const L=(x1,y1,x2,y2,c='')=>`<line class="l ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const X=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" dominant-baseline="middle">${s}</text>`;
+const D=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const arc=(cx,cy,r,a0,a1,c='',g=0)=>{const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4));let p='';for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,q=r+g*i/n;p+=(i?'L':'M')+(cx+q*cos(a)).toFixed(1)+' '+(cy-q*sin(a)).toFixed(1)}return `<path class="l ${c}" d="${p}"/>`};
+const redraws=[];
+const fig=(id,draw)=>{const s=$(id),go=()=>{const w=s.clientWidth,h=s.clientHeight;if(w&&h)s.innerHTML=draw(w,h)};const ro=new ResizeObserver(go);ro.observe(s);redraws.push(go);return go};
+const drag=(id,fn)=>{const s=$(id);let on=false;const at=e=>{const b=s.getBoundingClientRect();fn(e.clientX-b.left,e.clientY-b.top,b.width,b.height)};
+ s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.classList.contains('hit'))return;on=true;s.setPointerCapture(e.pointerId);at(e);e.preventDefault()});
+ s.addEventListener('pointermove',e=>{if(on)at(e)});for(const k of['pointerup','pointercancel'])s.addEventListener(k,()=>{on=false})};
+const axes=(w,h,cx,cy)=>L(8,cy,w-8,cy,'t')+L(cx,8,cx,h-8,'t');
+const chips=(id,list,fn)=>{$(id).innerHTML=list.map((c,i)=>`<button type="button" data-i="${i}">${R(c[0])}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(list[b.dataset.i][1])}};
+const quad=t=>{t=mod(t);return t%90===0?0:1+Math.floor(t/90)},QN=['','I','II','III','IV'],refA=t=>{t=mod(t);return t<=90?t:t<=180?180-t:t<=270?t-180:360-t};
+const EX={0:'0',30:T`\dfrac{1}{2}`,45:T`\dfrac{\sqrt{2}}{2}`,60:T`\dfrac{\sqrt{3}}{2}`,90:'1'};
+const exact=t=>{const r=refA(t);return r in EX?(sin(t)<-1e-9?'-':'')+EX[r]:null};
+const refStep=t=>[,T`\theta_R=${t}\dg`,T`\theta_R=180\dg-${t}\dg=${180-t}\dg`,T`\theta_R=${t}\dg-180\dg=${t-180}\dg`,T`\theta_R=360\dg-${t}\dg=${360-t}\dg`][quad(t)];
+
+/* ---------- state ---------- */
+const W={h:50,ra:35,rh:10,px:-4,py:3,t:215,e:240,k:.6,la:48,lb:67,lc:12,aa:40,ab:11,as:8};
+const bind=(id,key,fn)=>$(id).addEventListener('input',e=>{W[key]=+e.target.value;fn()});
+
+/* ---------- top: sine is a height ---------- */
+const hg=(w,h)=>{const r=Math.min((w-134)/2,h/2-24);return[r+30,h/2,r,Math.min(w-52,2*r+74)]};
+const hF=fig('h-f',(w,h)=>{const[cx,cy,r,rx]=hg(w,h),t=W.h,x=cx+r*cos(t),y=cy-r*sin(t);
+ return D(cx,cy,r,'l')+L(cx-r-14,cy,cx+r+14,cy,'t')+L(cx,cy-r-14,cx,cy+r+14,'t')+(Math.abs(sin(t))>.01&&Math.abs(cos(t))>.01?`<path class="f" d="M${cx} ${cy}L${x} ${cy}L${x} ${y}Z"/>`:'')+L(x,y,rx,y,'t d')+L(rx,cy-r,rx,cy+r)+[1,.5,0,-.5,-1].map(v=>L(rx-5,cy-v*r,rx+5,cy-v*r)+X(rx+10,cy-v*r,mi(v),'','start')).join('')
+ +L(cx,cy,x,y)+L(x,cy,x,y,'ly')+L(rx,cy,rx,y,'ly')+arc(cx,cy,r*.2,0,t)+X(cx+r*.31*cos(t/2),cy-r*.31*sin(t/2),'θ')+D(rx,y,6,'py')+D(x,y,11,'py')+D(x,y,28,'hit')});
+const hero=()=>{const t=W.h;$('h-s').value=t;const e=exact(t);$('h-read').innerHTML=[['θ',t+'°'],['sin θ',`<span class="cy">${mi(f(sin(t),4))}</span>`],['Exact value',e!==null?R(`$${e}$`):'Not a special angle'],['Where',quad(t)?'Quadrant '+QN[quad(t)]:'On an axis']].map(([a,b])=>`<div>${a}<b${b[0]==='N'?' style="font-size:16px;font-weight:400"':''}>${b}</b></div>`).join('');hF()};
+bind('h-s','h',hero);drag('h-f',(x,y,w,h)=>{const[cx,cy]=hg(w,h);W.h=Math.round(mod(Math.atan2(cy-y,x-cx)*180/Math.PI));hero()});
+chips('h-c',[30,45,90,150,210,270,330].map(v=>[v+'°',v]),v=>{W.h=v;hero()});
+
+/* ---------- right triangle ---------- */
+const rF=fig('r-f',(w,h)=>{const s=Math.min((w-90)/12,(h-70)/11.9),H=W.rh*s,t=W.ra,o=H*sin(t),a=H*cos(t),x=(w-a-40)/2,y=(h+o)/2,q=Math.min(14,o/3,a/3);
+ return `<path class="l f" d="M${x} ${y}h${a}v${-o}Z"/>`+`<path class="l t" d="M${x+a-q} ${y}v${-q}h${q}"/>`+L(x+a,y,x+a,y-o,'ly')+arc(x,y,Math.min(38,a*.4),0,t)+X(x-18,y-4,'θ')+X(x+a+10,y-o/2,f(W.rh*sin(t)),'ty','start')+X(x+a/2-16*sin(t)-6,y-o/2-16*cos(t)-6,W.rh,'','end')+X(x+a/2,y+18,'adjacent','ts')});
+const right=()=>{$('r-ao').textContent=W.ra+'°';$('r-ho').textContent=W.rh;const o=W.rh*sin(W.ra);steps('r-w',[T`Opposite: $\Y{${f(o,2)}}$, hypotenuse: $${W.rh}$`,T`$\sin ${W.ra}\dg=\dfrac{\Y{${f(o,2)}}}{${W.rh}}\approx ${f(sin(W.ra),3)}$`]);rF()};
+bind('r-a','ra',right);bind('r-h','rh',right);
+
+/* ---------- exact fractions ---------- */
+const sq=n=>{let a=1;for(let k=2;k*k<=n;k++)while(n%(k*k)===0){n/=k*k;a*=k}return[a,n]},gcd=(a,b)=>b?gcd(b,a%b):a;
+const rt=(a,b)=>b===1?''+a:(a===1?'':a)+T`\sqrt{${b}}`,fr=(n,d)=>d==='1'||d===1?''+n:T`\dfrac{${n}}{${d}}`;
+const yOver=(y,r2)=>{if(!y)return'0';const[a,b]=sq(r2),d=a*b,n=Math.abs(y),g=gcd(n,d);return(y<0?'-':'')+fr(rt(n/g,b),d/g)};
+const rootOver=(n2,r,s)=>{const[a,b]=sq(n2),g=gcd(a,r);return(s<0?'-':'')+fr(rt(a/g,b),r/g)};
+const par=n=>n<0?`(${n})`:n;
+
+/* ---------- any point ---------- */
+const pg=(w,h)=>[w/2,h/2,Math.min(w,h)/17.4];
+const pF=fig('p-f',(w,h)=>{const[cx,cy,u]=pg(w,h),{px:x,py:y}=W,X0=cx+x*u,Y0=cy-y*u,t=mod(Math.atan2(y,x)*180/Math.PI);let g='';for(let i=-8;i<=8;i++)g+=`<path class="l" style="stroke-width:1;opacity:.13" d="M${cx+i*u} ${cy-8*u}V${cy+8*u}M${cx-8*u} ${cy+i*u}H${cx+8*u}"/>`;
+ return g+L(cx-8.3*u,cy,cx+8.3*u,cy)+L(cx,cy-8.3*u,cx,cy+8.3*u)+X(cx+8.1*u,cy+14,'x','ts')+X(cx-12,cy-8*u,'y','ts')+(x&&y?`<path class="f" d="M${cx} ${cy}H${X0}V${Y0}Z"/>`:'')+L(cx,cy,X0,cy,'lx')+L(X0,cy,X0,Y0,'ly')+(x||y?L(cx,cy,X0,Y0)+arc(cx,cy,u*1.5,0,t):'')+D(X0,Y0,10,'pi')+X(X0+(x>3||x<0&&x>-5?-16:16),Y0+(y<0?20:-18),`P(${mi(x)}, ${mi(y)})`,'',x>3||x<0&&x>-5?'end':'start')+D(X0,Y0,28,'hit')});
+const point=()=>{const{px:x,py:y}=W;$('p-x').value=x;$('p-y').value=y;$('p-xo').textContent=mi(x);$('p-yo').textContent=mi(y);const r2=x*x+y*y;
+ if(!r2)steps('p-w',['P is at the origin, so there is no terminal arm and no angle. Move it.']);else{const[a,b]=sq(r2),t=mod(Math.atan2(y,x)*180/Math.PI),q=x&&y?quad(t):0,e=yOver(y,r2),raw=T`\dfrac{${y}}{${rt(a,b)}}`;
+ steps('p-w',[T`$r=\sqrt{\X{${par(x)}}^2+\Y{${par(y)}}^2}=\sqrt{${r2}}${a>1?'='+rt(a,b):''}$`,T`$\sin\theta=\dfrac{\Y{y}}{r}=${raw}${raw!==e&&y?'='+e:y?'':'=0'}${e.includes('frac')?T`\approx ${f(y/Math.sqrt(r2),3)}`:''}$`,q?T`Quadrant ${QN[q]}, so sine is ${y>0?'positive':'negative'}. $\theta\approx ${f(t,1)}\dg$`:T`On an axis: $\theta=${Math.round(t)}\dg$`])}pF()};
+bind('p-x','px',point);bind('p-y','py',point);const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+drag('p-f',(x,y,w,h)=>{const[cx,cy,u]=pg(w,h);W.px=cl(Math.round((x-cx)/u),-8,8);W.py=cl(Math.round((cy-y)/u),-8,8);point()});
+
+/* ---------- arm picture, used large and small ---------- */
+const arm=(w,h,t,o={})=>{const r=Math.min(w/2-52,h/2-28),cx=w/2,cy=h/2,m=mod(t),x=cx+r*cos(m),y=cy-r*sin(m),q=quad(m),b=[0,0,180,180,360][q],R0=refA(m),lab=(a,s,c)=>{const k=cos(a);return X(cx+(r+(Math.abs(k)>.3?12:0))*k,cy-(r+16)*sin(a),s,c,k>.3?'start':k<-.3?'end':'middle')};
+ return D(cx,cy,r,'l t')+axes(w,h,cx,cy)+(o.twin&&m!==mod(180-m)?L(cx,cy,cx-r*cos(m),y,'d')+lab(mod(180-m),mod(180-m)+'°','ts'):'')+(q?`<path class="f" d="M${cx} ${cy}H${x}V${y}Z"/>`+L(x,cy,x,y,'ly')+arc(cx,cy,r*(R0>50?.27:.42),b,m,'ly')+(R0>66?X(x+Math.sign(cos(m))*22,cy-Math.sign(sin(m))*r*.3,R0+'°','ty'):R0>=14?X(cx+r*(R0>50?.42:.6)*cos((b+m)/2),cy-r*(R0>50?.42:.6)*sin((b+m)/2),R0+'°','ty'):''):'')+L(cx,cy,x,y)+arc(cx,cy,r*.14,0,t,'',r*.11*Math.abs(t)/360)+D(x,y,o.drag?11:6,'py')+(o.drag?D(x,y,28,'hit'):'')+lab(m,mi(t)+'°','')};
+const tF=fig('t-f',(w,h)=>arm(w,h,W.t,{twin:1}));
+const ref=()=>{const t=W.t,m=mod(t),q=quad(m);$('t-s').value=t;$('t-o').textContent=mi(t)+'°';const s=[];
+ if(t!==m){const n=(m-t)/360;s.push(T`${n>0?'Add':'Subtract'} ${Math.abs(n)===1?'one full turn':Math.abs(n)+' full turns'}: $${t}\dg${n>0?'+':'-'}${Math.abs(n)*360}\dg=${m}\dg$`)}
+ if(q){s.push(T`${m}° is in quadrant ${QN[q]}: $${refStep(m)}$`,T`Sine is ${q<3?'positive':'negative'} there: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${q<3?'':'-'}\sin ${refA(m)}\dg\approx ${f(sin(m),4)}$`,`${mod(180-m)}° has the same sine.`)}else s.push(T`${m}° is on an axis, so read the height directly: $\sin ${m}\dg=${exact(m)}$`);
+ steps('t-w',s);tF()};
+bind('t-s','t',ref);chips('t-c',[130,320,500,-60].map(v=>[mi(v)+'°',v]),v=>{W.t=v;ref()});
+
+/* ---------- special triangles ---------- */
+const sp=(id,A,bl,ol,hl)=>fig(id,(w,h)=>{const s=A===60?(h-60)/1.75:(h-60)/1.15,a=s,o=A===60?s*1.732:s,x=(w-a)/2,y=(h+o)/2-8;return`<path class="l f" d="M${x} ${y}h${a}v${-o}Z"/><path class="l t" d="M${x+a-12} ${y}v-12h12"/>`+X(x-8,y-12,A+'°','','end')+X(x+a+12,y-o+6,(90-A)+'°','','start')+X(x+a/2,y+18,bl)+X(x+a+12,y-o/2,ol,'','start')+X(x+a/2-14,y-o/2-10,hl,'','end')})();
+sp('s1',60,'1','√3','2');sp('s2',45,'1','1','√2');
+const SA=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+const exSteps=t=>{const m=mod(t),q=quad(m),s=[];if(t!==m)s.push(T`Find the coterminal angle: $${t}\dg${m>t?'+':'-'}360\dg=${m}\dg$`);
+ if(!q)return s.concat(T`${m}° is on an axis. The point on the circle of radius 1 is $(${Math.round(cos(m))+0},${Math.round(sin(m))+0})$.`,T`Sine is the $y$-coordinate: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`);
+ return s.concat(`${m}° is in quadrant ${QN[q]}, so sine is ${q<3?'positive':'negative'}.`,T`Reference angle: $${refStep(m)}$`,T`Use the ${refA(m)===45?'45-45-90':'30-60-90'} triangle: $\sin ${refA(m)}\dg=${EX[refA(m)]}$`,T`Attach the sign: $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}=${exact(m)}$`)};
+const eF=fig('e-f',(w,h)=>arm(w,h,W.e));
+const ex=()=>{steps('e-w',exSteps(W.e));[...$('e-c').children].forEach((b,i)=>b.setAttribute('aria-pressed',SA[i]===W.e));eF()};
+chips('e-c',SA.map(v=>[v+'°',v]),v=>{W.e=v;ex()});
+
+/* ---------- sin θ = k ---------- */
+const kg=(w,h)=>[w/2,h/2,Math.min(w/2-44,h/2/1.26)];
+const kF=fig('k-f',(w,h)=>{const[cx,cy,r]=kg(w,h),k=W.k,y=cy-k*r,ok=Math.abs(k)<=1;let s=D(cx,cy,r,'l')+axes(w,h,cx,cy)+L(12,y,w-12,y,'ly');
+ if(ok){const a=asin(k),S=[...new Set([mod(a),mod(180-a)].map(v=>+v.toFixed(4)))];s+=S.map(t=>{const x=cx+r*cos(t);return L(cx,cy,x,y)+D(x,y,8,'py')+X(cx+(r+26)*cos(t),y+(k>=0?-16:18),Math.round(t)%360+'°')}).join('')}
+ return s+`<rect class="hit" x="0" y="${y-24}" width="${w}" height="48"/>`});
+const eq=()=>{const k=W.k,ka=Math.abs(k);$('k-s').value=k;const ks=f(k,Number.isInteger(+(k*100).toFixed(6))?2:4);$('k-o').textContent=mi(ks);let s;
+ if(ka>1)s=[T`The line misses the circle. Sine is never ${k>0?'more than 1':'less than −1'}, so there is <strong>no solution</strong>.`];
+ else if(ka===1)s=[T`The line touches the circle at its ${k>0?'top':'bottom'}, so there is one solution: $\theta=${k>0?90:270}\dg$`];
+ else if(k===0)s=[T`The height is 0 on the $x$-axis: $\theta=0\dg$ or $180\dg$`];
+ else{const a=asin(ka),e=Math.abs(a-Math.round(a))<1e-6,g=v=>f(v,e?0:1)+T`\dg`,z=e?'=':T`\approx `;s=[T`Reference angle: $\theta_R=\sin^{-1}(${f(ka,ks.length>5?4:2)})${z}${g(a)}$`,k>0?'Positive, so quadrants I and II.':'Negative, so quadrants III and IV.',k>0?T`$\theta${z}${g(a)}$ or $180\dg-${g(a)}=${g(180-a)}$`:T`$180\dg+${g(a)}=${g(180+a)}$ or $360\dg-${g(a)}=${g(360-a)}$`]}
+ steps('k-w',s);kF()};
+bind('k-s','k',eq);drag('k-f',(x,y,w,h)=>{const[,cy,r]=kg(w,h);W.k=cl(Math.round((cy-y)/r*100)/100,-1.2,1.2);eq()});
+chips('k-c',[['$0.5$',.5],[T`$\frac{\sqrt2}{2}$`,Math.SQRT1_2],[T`$-\frac{\sqrt3}{2}$`,-Math.sqrt(3)/2],['$0$',0],['$1$',1],['$1.1$',1.1]],v=>{W.k=v;eq()});
+
+/* ---------- triangles ---------- */
+const tri=(w,h,A,B,o,ht)=>{const C=180-A-B,c=1,b=sin(B)/sin(C),px=b*cos(A),py=b*sin(A),x0=Math.min(0,px),x1=Math.max(1,px),s=Math.min((w-116)/(x1-x0),(h-96)/py),ox=(w-(x1-x0)*s)/2-x0*s,oy=(h+py*s)/2,P=[[ox,oy],[ox+c*s,oy],[ox+px*s,oy-py*s]],g=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+ const mid=(i,j,t,k)=>{const a=P[i],d=P[j],mx=(a[0]+d[0])/2,my=(a[1]+d[1])/2;let nx=d[1]-a[1],ny=a[0]-d[0];const l=Math.hypot(nx,ny);nx/=l;ny/=l;if((mx-g[0])*nx+(my-g[1])*ny<0){nx=-nx;ny=-ny}const low=i===0&&j===1&&Math.abs(d[0]-a[0])<170;return t?X(mx+nx*16,my+ny*(low?37:15),t,k,Math.abs(nx)<.4?'middle':nx>0?'start':'end'):''};
+ let s0=`<path class="l f" d="M${P.map(p=>p.join(' ')).join('L')}Z"/>`;if(ht)s0+=L(P[2][0],P[2][1],P[2][0],oy,'ly d')+(px<0||px>1?L(Math.min(P[2][0],P[0][0]),oy,Math.max(P[2][0],P[1][0]),oy,'t d'):'')+X(P[2][0]+8,oy-py*s*.4,'h','ty','start');
+ return s0+X(P[0][0]-6,P[0][1]+18,o.A,'','middle')+X(P[1][0]+6,P[1][1]+18,o.B,'','middle')+X(P[2][0],P[2][1]-16,o.C)+mid(1,2,o.a)+mid(0,2,o.b)+mid(0,1,o.c)};
+const lF=fig('l-f',(w,h)=>{const A=W.la,B=W.lb,C=180-A-B,k=W.lc/sin(C);return tri(w,h,A,B,{A:`A ${A}°`,B:`B ${B}°`,C:`C ${C}°`,a:'a = '+f(k*sin(A)),b:'b = '+f(k*sin(B)),c:'c = '+W.lc},1)});
+const law=e=>{if(W.la+W.lb>165){if(e==='a')W.lb=165-W.la;else W.la=165-W.lb}$('l-a').value=W.la;$('l-b').value=W.lb;const A=W.la,B=W.lb,C=180-A-B,c=W.lc,k=c/sin(C);$('l-ao').textContent=A+'°';$('l-bo').textContent=B+'°';$('l-co').textContent=c;
+ steps('l-w',[T`$C=180\dg-${A}\dg-${B}\dg=${C}\dg$`,T`$a=\dfrac{${c}\sin ${A}\dg}{\sin ${C}\dg}\approx ${f(k*sin(A))}$`,T`$b=\dfrac{${c}\sin ${B}\dg}{\sin ${C}\dg}\approx ${f(k*sin(B))}$`,T`$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\approx ${f(k,2)}$`]);lF()};
+bind('l-a','la',()=>law('a'));bind('l-b','lb',()=>law('b'));bind('l-c','lc',law);
+
+/* ---------- ambiguous case ---------- */
+const count=(A,a,b)=>{const h=b*sin(A);if(A>=90)return a>b?1:0;return Math.abs(a-h)<1e-9?1:a<h?0:a<b?2:1};
+const aF=fig('a-f',(w,h)=>{const{aa:A,ab:b,as:a}=W,Cx=b*cos(A),Cy=b*sin(A),al=a>=Cy-1e-9?asin(Math.min(1,Cy/a)):90,lo=al<90?cl(al-10,0,38):50,n=count(A,a,b),dx=Math.sqrt(Math.max(0,a*a-Cy*Cy)),B1=Cx+dx,B2=Cx-dx,hit=a>=Cy-1e-9;
+ const xs=[0,Cx,Cx-a*cos(lo),Cx+a*cos(lo),hit?B1:0,5],x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,Cy-a),s=Math.min((w-70)/(x1-x0),(h-74)/(Cy-y0)),ox=(w-(x1-x0)*s)/2-x0*s,top=(h-(Cy-y0)*s)/2+2,px=v=>ox+v*s,py=v=>top+(Cy-v)*s,bY=py(0);let o='';
+ const T3=(B,c)=>`<path class="l ${c}" d="M${px(0)} ${bY}L${px(B)} ${bY}L${px(Cx)} ${py(Cy)}Z"/>`;
+ o+=L(px(0),bY,w-10,bY,'t')+L(10,bY,px(0),bY,'t d');
+ if(n)o+=T3(B1,'f');if(n===2)o+=T3(B2,'f2');
+ o+=arc(px(Cx),py(Cy),a*s,180+lo,360-lo,'d')+L(px(Cx),py(Cy),px(Cx),bY,'ly d')+L(px(0),bY,px(Cx),py(Cy));
+ if(!hit)o+=L(px(Cx),py(Cy),px(Cx)+a*s*cos(-70),py(Cy)-a*s*sin(-70),'lx')+X(px(Cx)+a*s*.6*cos(-70)+10,py(Cy)-a*s*.6*sin(-70),'a = '+a,'tx','start');
+ const pt=(v,l)=>D(px(v),bY,7,'px')+X(px(v),bY+20,l,'tx');
+ if(n===2)o+=L(px(Cx),py(Cy),px(B1),bY,'lx')+L(px(Cx),py(Cy),px(B2),bY,'lx')+pt(B1,'B₁')+pt(B2,'B₂');else if(n)o+=L(px(Cx),py(Cy),px(B1),bY,'lx')+pt(B1,'B');
+ if(n)o+=X((px(Cx)+px(B1))/2+12,(py(Cy)+bY)/2-8,'a = '+a,'tx','start');
+ return o+X(px(0)-4,bY+20,'A')+X(px(Cx),py(Cy)-16,'C')+X(A>90?px(Cx)-12:px(Cx/2)-10,(py(Cy)+bY)/2-10,'b = '+b,'','end')+X(px(Cx)+(A>90?-8:8),bY-Math.min(16,Cy*s*.2),'h','ty',A>90?'end':'start')});
+const amb=()=>{const{aa:A,ab:b,as:a}=W;for(const[i,v,u]of[['a-a',A,'°'],['a-b',b,''],['a-s',a,'']])$(i).value=v;$('a-ao').textContent=A+'°';$('a-bo').textContent=b;$('a-so').textContent=a;const n=count(A,a,b),h=b*sin(A),v=b*sin(A)/a,s=[];
+ if(A>=90)s.push(T`$A$ is ${A===90?'a right angle':'obtuse'}, so $a$ has to be the longest side. Here $a=${a}$ and $b=${b}$, so ${n?'<strong>one triangle</strong> exists.':'<strong>no triangle</strong> exists.'}`);
+ else s.push(T`Height: $h=${b}\sin ${A}\dg\approx ${f(h,2)}$`,n===0?T`$a=${a}$ is less than $h$, so side $a$ can't reach the base: <strong>no triangle</strong>.`:Math.abs(a-h)<1e-9?T`$a=h$, so side $a$ just reaches the base: <strong>one right triangle</strong>.`:n===2?T`$${f(h,2)}&lt;${a}&lt;${b}$, so $h&lt;a&lt;b$: <strong>two triangles</strong>.`:T`$a=${a}$ is at least as long as $b=${b}$: <strong>one triangle</strong>.`);
+ if(n){const B=asin(Math.min(1,v)),c=x=>a*sin(180-A-x)/sin(A);s.push(T`$\sin B=\dfrac{${b}\sin ${A}\dg}{${a}}\approx ${f(v,4)}$, so $B\approx ${f(B)}\dg$${n===2?T` or $180\dg-${f(B)}\dg=${f(180-B)}\dg$`:''}`,T`${n===2?'First triangle: ':''}$C\approx 180\dg-${A}\dg-${f(B)}\dg=${f(180-A-B)}\dg$ and $c\approx ${f(c(B))}$`);if(n===2)s.push(T`Second triangle: $C\approx 180\dg-${A}\dg-${f(180-B)}\dg=${f(B-A)}\dg$ and $c\approx ${f(c(180-B))}$`);else if(Math.abs(a-h)>1e-9&&A<90)s.push(T`Check the obtuse option: $${f(180-B)}\dg+${A}\dg$ is ${a===b?'exactly':'more than'} 180°, so it doesn't work.`)}
+ else if(A<90)s.push(T`The sine law agrees: $\sin B=\dfrac{${b}\sin ${A}\dg}{${a}}\approx ${f(v,2)}$, which is more than 1.`);
+ steps('a-w',s);aF()};
+bind('a-a','aa',amb);bind('a-b','ab',amb);bind('a-s','as',amb);
+chips('a-c',[['Two',[40,11,8]],['None',[40,11,5]],['One, right',[30,10,5]],['One, <i>a</i> ≥ <i>b</i>',[40,9,12]],['Obtuse <i>A</i>',[115,7,12]]],v=>{[W.aa,W.ab,W.as]=v;amb()});
+
+/* ---------- question generators: each returns {q, type, ans, steps, fig?} ---------- */
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sk=(s,w=280,h=190)=>`<svg class="sk" viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+const rtri=(A,h,o)=>{const a0=cl(A,20,62),s=Math.min(160/cos(a0),115/sin(a0)),a=s*cos(a0),p=s*sin(a0),x=(280-a)/2-10,y=(180+p)/2-6;return sk(`<path class="l f" d="M${x} ${y}h${a}v${-p}Z"/><path class="l t" d="M${x+a-11} ${y}v-11h11"/>`+X(x-8,y-5,A===null?'θ':o.A,'','end')+X(x+a/2-12,y-p/2-10,h,'','end')+X(x+a+10,y-p/2,o.o,'ty','start'))};
+const opt=T`$0\dg\le\theta<360\dg$`,S2=T`\sqrt{2}`,S3=T`\sqrt{3}`;
+const G={
+soh:{n:'Right triangles',g(r){const v=r.i(0,2);
+ if(v===0){const c=r.p([[[4,9],[60,75],(h,a)=>`A ladder ${h} m long leans against a wall and makes a ${a}° angle with the ground. How high up the wall does it reach?`],[[300,900],[12,28],(h,a)=>`A straight ski run is ${h} m long and slopes down at ${a}° to the horizontal. What is its vertical drop?`],[[30,80],[35,65],(h,a)=>`A kite is on ${h} m of tight string that makes a ${a}° angle with level ground. How high is the kite above the bottom of the string?`],[[8,20],[25,50],(h,a)=>`A conveyor belt ${h} m long is tilted at ${a}° to the floor. How much higher is the top end than the bottom end?`]]),h=r.i(...c[0]),a=r.i(...c[1]),x=h*sin(a);
+  return{q:c[2](h,a)+' Answer to the nearest tenth of a metre.',type:'num',ans:x,unit:'m',fig:rtri(a,h+' m',{A:a+'°',o:'h'}),traps:[[h*Math.abs(Math.sin(a)),'That is the radian-mode answer. Switch your calculator to degrees.'],[h/sin(a),'You divided. The unknown is on top, so multiply.'],[h*cos(a),'That uses cosine. The height is opposite the angle.']],steps:[T`The ${h} m length is the hypotenuse. The height $h$ is opposite the ${a}° angle, so use sine.`,T`$\sin ${a}\dg=\dfrac{\Y{h}}{${h}}$`,T`Multiply both sides by ${h}: $\Y{h}=${h}\sin ${a}\dg$`,T`$\Y{h}\approx ${f(x,3)}$, so the answer is <strong>${f(x)} m</strong>.`]}}
+ if(v===1){const c=r.p([[[6,15],[45,68],(o,a)=>`A guy wire is attached to a pole ${o} m above level ground and meets the ground at ${a}°. How long is the wire?`],[[3,9],[18,32],(o,a)=>`A playground slide is straight and drops ${o/2} m at ${a}° to the ground. How long is the slide?`,2],[[40,120],[15,35],(o,a)=>`A gondola climbs ${o} m vertically on a straight cable angled at ${a}° to the horizontal. How far does it travel along the cable?`]]),n=r.i(...c[0]),o=n/(c[3]||1),a=r.i(...c[1]),x=o/sin(a);
+  return{q:c[2](n,a)+' Answer to the nearest tenth of a metre.',type:'num',ans:x,unit:'m',fig:rtri(a,'L',{A:a+'°',o:o+' m'}),traps:[[o/Math.abs(Math.sin(a)),'That is the radian-mode answer. Switch your calculator to degrees.'],[o*sin(a),'You multiplied. The unknown is on the bottom, so it works out to a division.']],steps:[T`The ${o} m height is opposite the ${a}° angle. The unknown length $L$ is the hypotenuse.`,T`$\sin ${a}\dg=\dfrac{\Y{${o}}}{L}$`,T`Multiply by $L$, then divide by $\sin ${a}\dg$: $L=\dfrac{${o}}{\sin ${a}\dg}$`,T`$L\approx ${f(x,3)}$, so the answer is <strong>${f(x)} m</strong>.`]}}
+ const c=r.p([['A loading ramp','long rises','What angle does it make with the ground?',[4,9],[10,30]],['A ladder','long reaches','up a wall. What angle does it make with the ground?',[4,9],[58,76]],['A straight hiking trail','long gains','in elevation. What angle does it make with the horizontal?',[200,800],[8,25]]]),h=r.i(...c[3]),o=+(h*sin(r.i(...c[4]))).toFixed(h>50?0:1),t=asin(o/h);
+ return{q:`${c[0]} ${h} m ${c[1]} ${o} m${c[2][0]==='W'?'. ':' '}${c[2]} Answer to the nearest degree.`,type:'num',ans:t,unit:'°',tol:.6,fig:rtri(null,h+' m',{o:o+' m'}),traps:[[90-t,'That is the other acute angle. Check which side is opposite θ.']],steps:[T`The ${o} m side is opposite $\theta$, and ${h} m is the hypotenuse.`,T`$\sin\theta=\dfrac{\Y{${o}}}{${h}}\approx ${f(o/h,4)}$`,T`$\theta=\sin^{-1}\left(\dfrac{${o}}{${h}}\right)\approx ${f(t,2)}\dg$`,T`To the nearest degree, <strong>$\theta\approx ${f(t,0)}\dg$</strong>.`]}}},
+
+point:{n:'Any angle',g(r){const v=r.i(0,9);
+ if(v<7){let x,y;if(v<4){const t=r.p([[3,4],[4,3],[5,12],[12,5],[8,15],[15,8],[7,24],[24,7],[6,8],[8,6]]);[x,y]=t}else do{x=r.i(1,7);y=r.i(1,7)}while(sq(x*x+y*y)[1]===1);
+  x*=r.p([1,-1]);y*=r.p([1,-1]);const r2=x*x+y*y,[a,b]=sq(r2),e=yOver(y,r2),raw=T`\dfrac{${y}}{${rt(a,b)}}`,t=Math.round(mod(Math.atan2(y,x)*180/Math.PI));
+  return{q:T`The point $P(${x},${y})$ is on the terminal arm of $\theta$ in standard position. Find the exact value of $\sin\theta$.`,type:'exact',ans:y/Math.sqrt(r2),tex:e,traps:[[x/Math.sqrt(r2),'That is cos θ. Sine uses y.'],[y/x,'That is tan θ. Divide by r, not x.']],steps:[T`Find $r$: $r=\sqrt{\X{${par(x)}}^2+\Y{${par(y)}}^2}=\sqrt{${r2}}${a>1?'='+rt(a,b):''}$`,T`$\sin\theta=\dfrac{\Y{y}}{r}=${raw}$`,...(raw!==e?[T`Simplify${b>1?' and rationalize':''}: $\sin\theta=${e}$`]:[]),T`Check: $P$ is in quadrant ${QN[quad(t)]}, where sine is ${y>0?'positive':'negative'}. <strong>$\sin\theta=${e}$</strong>`]}}
+ if(v<9){const[x,R0]=r.p([[3,5],[4,5],[5,13],[12,13],[2,3],[1,3],[3,4],[1,4],[2,5],[8,17]]),q=r.i(1,4),sx=q===1||q===4?1:-1,sy=q<3?1:-1,n=R0*R0-x*x,e=rootOver(n,R0,sy),[a,b]=sq(n),yt=(sy<0?'-':'')+rt(a,b);
+  return{q:T`$\cos\theta=${sx<0?'-':''}\dfrac{${x}}{${R0}}$ and $\theta$ is in quadrant ${QN[q]}. Find the exact value of $\sin\theta$.`,type:'exact',ans:sy*Math.sqrt(n)/R0,tex:e,steps:[T`$\cos\theta=\dfrac{x}{r}$, so take $x=${sx*x}$ and $r=${R0}$.`,T`$y^2=r^2-x^2=${R0*R0}-${x*x}=${n}$, so $y=\pm ${rt(a,b)}$`,T`In quadrant ${QN[q]}, $y$ is ${sy>0?'positive':'negative'}: $y=${yt}$`,T`<strong>$\sin\theta=\dfrac{y}{r}=${e}$</strong>`]}}
+ const d=r.i(2,9),p=r.p([[0,d],[-d,0],[0,-d]]),s=Math.sign(p[1]);
+ return{q:T`The terminal arm of $\theta$ passes through $P(${p[0]},${p[1]})$. Find $\sin\theta$.`,type:'exact',ans:s,tex:''+s,steps:[T`$P$ is on an axis, so there is no triangle, but $\dfrac{y}{r}$ still works.`,T`$P$ is ${d} units from the origin, so $r=${d}$.`,T`<strong>$\sin\theta=\dfrac{${p[1]}}{${d}}=${s}$</strong>`]}}},
+
+ref:{n:'Reference angles',g(r){const v=r.i(0,4);let t;do t=r.i(95,355);while(t%90<4||t%90>86);const q=quad(t),R0=refA(t);
+ if(v===0)return{q:`Find the reference angle for ${t}°.`,type:'num',ans:R0,unit:'°',tol:.01,traps:[[90-R0,'That is the angle to the y-axis. Measure to the x-axis.']],steps:[`${t}° is in quadrant ${QN[q]}.`,`Find the acute angle between the terminal arm and the <i>x</i>-axis.`,T`<strong>$${refStep(t)}$</strong>`],sol:sk(arm(280,190,t))};
+ if(v===1)return{q:T`An angle in standard position has its terminal arm in quadrant ${QN[q]}, with a reference angle of ${R0}°. Find $\theta$, where ${opt}.`,type:'num',ans:t,unit:'°',tol:.01,steps:[T`In quadrant ${QN[q]}, measure the reference angle from ${q===4?360:180}°.`,T`<strong>$\theta=${q===2?T`180\dg-${R0}\dg`:q===3?T`180\dg+${R0}\dg`:T`360\dg-${R0}\dg`}=${t}\dg$</strong>`],sol:sk(arm(280,190,t))};
+ if(v===2){const u=mod(180-t),q2=quad(u);return{q:`Which other angle between 0° and 360° has the same sine as ${t}°?`,type:'num',ans:u,unit:'°',tol:.01,traps:[[mod(-t),'That angle has the same cosine. For the same sine, reflect across the y-axis.'],[mod(t+180),'That flips the sign of the sine. Reflect across the y-axis instead.']],steps:[T`${t}° is in quadrant ${QN[q]}, and $${refStep(t)}$.`,`The same height means the same sign and the same reference angle, so the other arm is in quadrant ${QN[q2]}.`,T`<strong>$\theta=${q2===1?R0+T`\dg`:q2===2?T`180\dg-${R0}\dg=${u}\dg`:q2===3?T`180\dg+${R0}\dg=${u}\dg`:T`360\dg-${R0}\dg=${u}\dg`}$</strong>`],sol:sk(arm(280,190,t,{twin:1}))}}
+ if(v===3){const m=r.i(5,355),k=r.p([-2,-1,1,2]),b=m+360*k;return{q:`Find the angle between 0° and 360° that is coterminal with ${mi(b)}°.`,type:'num',ans:m,unit:'°',tol:.01,steps:['Coterminal angles differ by whole turns of 360°.',T`${k>0?'Subtract':'Add'} ${Math.abs(k)===1?'one turn':'two turns'}: <strong>$${b}\dg${k>0?'-':'+'}${360*Math.abs(k)}\dg=${m}\dg$</strong>`]}}
+ const s=sin(t)>0;return{q:T`Without a calculator, is $\sin ${t}\dg$ positive or negative?`,type:'pick',opts:['Positive','Negative'],ans:s?0:1,steps:[`${t}° is in quadrant ${QN[q]}.`,`Points there are ${s?'above':'below'} the <i>x</i>-axis, so <i>y</i> is ${s?'positive':'negative'}.`,T`<strong>$\sin ${t}\dg$ is ${s?'positive':'negative'}.</strong>`],sol:sk(arm(280,190,t))}}},
+
+exact:{n:'Exact values',g(r){let t=r.p(r.i(0,5)?SA.filter(a=>a%90):[90,180,270]),z=r.i(0,3);if(z===0)t+=360;if(z===1)t-=360;return{q:T`Find the exact value of $\sin ${t<0?`(${t}\dg)`:t+T`\dg`}$.`,type:'exact',ans:+sin(t).toFixed(12),tex:exact(t),steps:exSteps(t),sol:sk(arm(280,190,t))}}},
+
+solve:{n:'Equations',g(r){const v=r.i(0,9),dom=` for ${opt}`;
+ const fin=(q,pre,k,kt,R0,ex0)=>{const p=k>0,a=p?R0:180+R0,b=p?180-R0:360-R0,g=x=>ex0?x+T`\dg`:f(x,2)+T`\dg`;return{q,type:'set',ans:[a,b],tol:ex0?.01:.6,steps:[...pre,ex0?T`Since $\sin ${R0}\dg=${kt.replace('-','')}$, $\theta_R=${R0}\dg$.`:T`Reference angle, using the positive value: $\theta_R=\sin^{-1}(${f(Math.abs(k),4).replace(/0+$/,'')})\approx ${f(R0,2)}\dg$`,`Sine is ${p?'positive in quadrants I and II':'negative in quadrants III and IV'}.`,p?T`$${g(R0)}$ and $180\dg-${g(R0)}=${g(b)}$`:T`$180\dg+${g(R0)}=${g(a)}$ and $360\dg-${g(R0)}=${g(b)}$`,ex0?T`<strong>$\theta=${a}\dg$ or $${b}\dg$</strong>`:T`<strong>$\theta\approx ${f(a,0)}\dg$ or $${f(b,0)}\dg$</strong>`],sol:sk(arm(280,190,Math.round(a),{twin:1}))}};
+ const R0=r.p([30,45,60]),s=r.p([1,-1]),k=s*sin(R0),kt=(s<0?'-':'')+EX[R0];
+ if(v<3)return fin(T`Solve $\sin\theta=${kt}$`+dom+'.',[],k,kt,R0,1);
+ if(v<6){if(R0===30){const a=r.p([2,4,6]),c=r.i(1,5)*r.p([1,-1]),d=s*a/2+c;return fin(T`Solve $${a}\sin\theta${c<0?'-':'+'}${Math.abs(c)}=${d}$`+dom+'.',[T`${c<0?'Add':'Subtract'} ${Math.abs(c)}, then divide by ${a}: $${a}\sin\theta=${d-c}$, so $\sin\theta=${kt}$`],k,kt,30,1)}
+  const n=R0===45?S2:S3;return fin(T`Solve $2\sin\theta${s>0?'-':'+'}${n}=0$`+dom+'.',[T`Isolate sine: $2\sin\theta=${s<0?'-':''}${n}$, so $\sin\theta=${kt}$`],k,kt,R0,1)}
+ if(v<9){if(v===8){const a=r.p([3,5,8]),c=r.i(1,4);let m;do m=r.i(1,a-1)*r.p([1,-1]);while(Math.abs(Math.abs(m/a)-.5)<.01);const kk=m/a;return fin(T`Solve $${a}\sin\theta+${c}=${m+c}$`+dom+', to the nearest degree.',[T`Isolate sine: $${a}\sin\theta=${m}$, so $\sin\theta=${m<0?'-':''}\dfrac{${Math.abs(m)}}{${a}}$`],kk,'',asin(Math.abs(kk)),0)}
+  let kk;do kk=r.i(12,95)/100;while(kk===.5);kk*=s;return fin(T`Solve $\sin\theta=${f(kk,2)}$`+dom+', to the nearest degree.',[],kk,'',asin(Math.abs(kk)),0)}
+ const z=r.p([0,1,-1]),a=r.i(2,7),A=z===0?[0,180]:z===1?[90]:[270];return{q:T`Solve $${a}\sin\theta=${z*a}$`+dom+'.',type:'set',ans:A,tol:.01,steps:[T`Divide by ${a}: $\sin\theta=${z}$`,`Look for height ${mi(z)} on the circle of radius 1. ${z?`Only the ${z>0?'top':'bottom'} point has it, so there is one solution.`:'Both points on the <i>x</i>-axis have it. 360° is outside the domain.'}`,T`<strong>$\theta=${A.map(x=>x+T`\dg`).join(T`\text{ or }`)}$</strong>`]}}},
+
+law:{n:'Sine law',g(r){const v=r.i(0,3),u=r.p(['cm','m','km']);let A,B,C;do{A=r.i(28,95);B=r.i(28,95);C=180-A-B}while(C<28||C>110||A===90||B===90||C===90);
+ if(v===0){const a=r.i(6,30),b=a*sin(B)/sin(A);return{q:T`In $\triangle ABC$, $A=${A}\dg$, $B=${B}\dg$ and $a=${a}$ ${u}. Find $b$ to the nearest tenth.`,type:'num',ans:b,unit:u,fig:sk(tri(280,190,A,B,{A:`A ${A}°`,B:`B ${B}°`,C:'C',a:a+' '+u,b:'b'})),traps:[[a*sin(A)/sin(B),'The ratios are swapped. Match each side with its own opposite angle.']],steps:[T`The complete pair is $A=${A}\dg$ and $a=${a}$.`,T`$\dfrac{b}{\sin ${B}\dg}=\dfrac{${a}}{\sin ${A}\dg}$`,T`$b=\dfrac{${a}\sin ${B}\dg}{\sin ${A}\dg}\approx ${f(b,3)}$`,T`<strong>$b\approx ${f(b)}$ ${u}</strong>`]}}
+ if(v===1){const c=r.i(6,30),a=c*sin(A)/sin(C);return{q:T`In $\triangle ABC$, $A=${A}\dg$, $B=${B}\dg$ and $c=${c}$ ${u}. Find $a$ to the nearest tenth.`,type:'num',ans:a,unit:u,fig:sk(tri(280,190,A,B,{A:`A ${A}°`,B:`B ${B}°`,C:'C',a:'a',c:c+' '+u})),traps:[[c*sin(A)/sin(B),'Side c is opposite angle C, not B. Find C first.']],steps:[T`Side $c$ needs its opposite angle: $C=180\dg-${A}\dg-${B}\dg=${C}\dg$`,T`$\dfrac{a}{\sin ${A}\dg}=\dfrac{${c}}{\sin ${C}\dg}$`,T`$a=\dfrac{${c}\sin ${A}\dg}{\sin ${C}\dg}\approx ${f(a,3)}$`,T`<strong>$a\approx ${f(a)}$ ${u}</strong>`]}}
+ if(v===2){const a=r.i(12,28),b=r.i(6,a-3),s=b*sin(A)/a,t=asin(s);return{q:T`In $\triangle ABC$, $A=${A}\dg$, $a=${a}$ ${u} and $b=${b}$ ${u}. Find $B$ to the nearest degree.`,type:'num',ans:t,unit:'°',tol:.6,fig:sk(tri(280,190,A,t,{A:`A ${A}°`,B:'B',C:'C',a:a+' '+u,b:b+' '+u})),traps:[[180-t,'Side b is shorter than side a, so B has to be smaller than A.']],steps:[T`Put the angles on top: $\dfrac{\sin B}{${b}}=\dfrac{\sin ${A}\dg}{${a}}$`,T`$\sin B=\dfrac{${b}\sin ${A}\dg}{${a}}\approx ${f(s,4)}$`,T`$B=\sin^{-1}(${f(s,4)})\approx ${f(t,1)}\dg$`,T`The obtuse option, $${f(180-t,1)}\dg$, fails because $b&lt;a$ means $B&lt;A$. <strong>$B\approx ${f(t,0)}\dg$</strong>`]}}
+ const c=r.i(4,60),k=r.p([['Two fire lookouts, A and B, are','km apart. Both spot smoke at C.','the smoke','km'],['Points A and B are','m apart on a straight riverbank. A tree stands at C on the far bank.','the tree','m'],['Two coast guard stations, A and B, are','km apart. Both track a boat at C.','the boat','km']]),b=c*sin(B)/sin(C);
+ return{q:T`${k[0]} ${c} ${k[1]} The angle at A, from B to ${k[2]}, is ${A}°. The angle at B, from A to ${k[2]}, is ${B}°. How far is ${k[2]} from A, to the nearest tenth?`,type:'num',ans:b,unit:k[3],fig:sk(tri(280,190,A,B,{A:`A ${A}°`,B:`B ${B}°`,C:'C',b:'?',c:c+' '+k[3]})),traps:[[c*sin(A)/sin(C),'That is the distance from B.']],steps:[T`The known side is $c=${c}$, so find its opposite angle: $C=180\dg-${A}\dg-${B}\dg=${C}\dg$`,T`The distance from A to C is $b$: $\dfrac{b}{\sin ${B}\dg}=\dfrac{${c}}{\sin ${C}\dg}$`,T`$b=\dfrac{${c}\sin ${B}\dg}{\sin ${C}\dg}\approx ${f(b,3)}$`,`<strong>${k[2][0].toUpperCase()+k[2].slice(1)} is about ${f(b)} ${k[3]} from A.</strong>`]}}},
+
+amb:{n:'Ambiguous case',g(r){const v=r.i(0,3);let A,a,b,h;
+ if(v<2){const w=r.p([0,1,2,2,0,3,4]);if(w===3){A=30;b=2*r.i(4,12);a=b/2}else if(w===4){A=r.i(95,130);b=r.i(6,18);do a=r.i(4,24);while(a===b)}else do{A=r.i(25,70);b=r.i(8,22);a=r.i(4,28);h=b*sin(A)}while(Math.abs(a-h)<.3||count(A,a,b)!==w);
+  h=b*sin(A);const n=count(A,a,b);return{q:T`How many triangles $ABC$ are possible if $A=${A}\dg$, $a=${a}$ cm and $b=${b}$ cm?`,type:'pick',opts:['None','One','Two'],ans:n,steps:A>90?[T`$A$ is obtuse, so $a$ must be the longest side.`,n?T`$${a}&gt;${b}$, so there is <strong>one triangle</strong>.`:T`$a=${a}$ is not longer than $b=${b}$, so there is <strong>no triangle</strong>.`]:[T`$A$ is acute, so find the height: $h=b\sin A=${b}\sin ${A}\dg${A===30?'=':T`\approx `}${f(h,A===30?0:2)}$`,n===2?T`Compare: $${f(h,2)}&lt;${a}&lt;${b}$, so $h&lt;a&lt;b$.`:n===0?T`Compare: $${a}&lt;${f(h,2)}$, so $a&lt;h$ and side $a$ can't reach the base.`:a===h||A===30&&2*a===b?T`Compare: $a=h$, so side $a$ meets the base at a right angle.`:T`Compare: $${a}\ge ${b}$, so $a\ge b$.`,`There ${n===2?'are <strong>two triangles</strong>':n?'is <strong>one triangle</strong>':'is <strong>no triangle</strong>'}.`]}}
+ do{A=r.i(25,60);b=r.i(9,24);a=r.i(5,23);h=b*sin(A)}while(a<h*1.04||a>b-1);const s=h/a,B=asin(s),O=180-B;
+ if(v===2)return{q:T`In $\triangle ABC$, $A=${A}\dg$, $a=${a}$ cm and $b=${b}$ cm. Find both possible measures of angle $B$, to the nearest degree.`,type:'set',ans:[B,O],tol:.6,steps:[T`Compare: $h=${b}\sin ${A}\dg\approx ${f(h,2)}$, and $${f(h,2)}&lt;${a}&lt;${b}$, so there are two triangles.`,T`$\sin B=\dfrac{${b}\sin ${A}\dg}{${a}}\approx ${f(s,4)}$`,T`Acute angle: $B_1\approx ${f(B)}\dg$`,T`Obtuse angle: $B_2\approx 180\dg-${f(B)}\dg=${f(O)}\dg$`,T`Check that each fits: $${A}\dg+${f(O)}\dg&lt;180\dg$. <strong>$B\approx ${f(B,0)}\dg$ or $${f(O,0)}\dg$</strong>`]};
+ const C=180-A-O,c=a*sin(C)/sin(A);return{q:T`In $\triangle ABC$, $A=${A}\dg$, $a=${a}$ cm, $b=${b}$ cm and angle $B$ is <strong>obtuse</strong>. Find $c$ to the nearest tenth. Keep full accuracy until the end.`,type:'num',ans:c,unit:'cm',tol:Math.max(.15,c*.02),traps:[[a*sin(180-A-B)/sin(A),'That is the triangle with the acute B. The question says B is obtuse.']],steps:[T`$\sin B=\dfrac{${b}\sin ${A}\dg}{${a}}\approx ${f(s,4)}$, so the acute angle is $${f(B,2)}\dg$.`,T`$B$ is obtuse: $B\approx 180\dg-${f(B,2)}\dg=${f(O,2)}\dg$`,T`$C\approx 180\dg-${A}\dg-${f(O,2)}\dg=${f(C,2)}\dg$`,T`$c=\dfrac{${a}\sin ${f(C,2)}\dg}{\sin ${A}\dg}\approx ${f(c,3)}$`,T`<strong>$c\approx ${f(c)}$ cm</strong>`],sol:sk(tri(280,190,A,O,{A:`A ${A}°`,B:`B ${f(O,0)}°`,C:'C',a:a+'',b:b+'',c:f(c)}))}}}
+};
+const make=(t,seed)=>{const n=rng(seed);return G[t].g({i:(a,b)=>a+Math.floor(n()*(b-a+1)),p:a=>a[Math.floor(n()*a.length)]})};
+const seedNow=()=>Math.floor(Math.random()*1e9);
+
+/* ---------- reading answers: 3/5, √3/2, sqrt(13)/13, 37° ---------- */
+const read=s=>{s=s.toLowerCase().replace(/[−–]/g,'-').replace(/√/g,'sqrt').replace(/^.*=/,'').replace(/root/g,'sqrt').replace(/(km|cm|m|degrees|degree|deg|°|\s|\*|\(|\)|\{|\})/g,'');
+ const m=s.match(/^(-?)(\d*\.?\d*)(sqrt(\d+))?(?:\/(-?)(\d*\.?\d*)(sqrt(\d+))?)?$/);if(!m||!(m[2]||m[3])||m[2]==='.'||(s.includes('/')&&!(m[6]||m[7])))return null;
+ const p=(a,b)=>(a?+a:1)*(b?Math.sqrt(+b):1),d=s.includes('/')?p(m[6],m[8]):1;if(!d)return null;return{v:p(m[2],m[4])/d*(m[1]?-1:1)*(m[5]?-1:1),ex:!s.includes('.')}};
+const check=(q,val)=>{
+ if(q.type==='pick')return val===q.ans?[1,'Correct.']:[0,'Not quite. Open the steps to see why.'];
+ if(q.type==='set'){const a=val.split(/,|;|\band\b|\bor\b|\s+(?=\d)/i).map(x=>x.trim()).filter(Boolean).map(read);if(!a.length||a.includes(null))return[-1,'Type the angles as numbers, like 30, 150.'];const near=(x,y)=>Math.abs(x-y)<=q.tol,ok=q.ans.filter(y=>a.some(x=>near(x.v,y))).length,bad=a.filter(x=>!q.ans.some(y=>near(x.v,y))).length;
+  if(ok===q.ans.length&&!bad)return[1,'Correct.'];if(ok&&!bad)return[0,'That one is right, but there is another solution.'];if(ok)return[0,`${ok===1?'One of those is':'Some of those are'} right. Check the ${bad===1?'other one':'others'}.`];return[0,'Not quite. Check the reference angle, then the quadrants.']}
+ const a=read(val);if(!a)return[-1,q.type==='exact'?'Type a number, fraction or root, like -3/5 or √3/2.':'Type a number.'];
+ if(q.type==='exact'){if(Math.abs(a.v-q.ans)<1e-6)return[1,'Correct.'];if(Math.abs(a.v-q.ans)<.006)return[0,'Right size, but the question asks for an exact value. Use a fraction or a root.'];if(Math.abs(a.v+q.ans)<.006)return[0,'Right size, wrong sign. Check the quadrant.']}
+ else if(Math.abs(a.v-q.ans)<=(q.tol||Math.max(.11,q.ans*.0005)))return[1,'Correct.'];
+ for(const[t,m]of q.traps||[])if(Math.abs(a.v-t)<=Math.max(.006,q.type==='exact'?0:q.unit==='°'?.6:.11))return[0,m];
+ return[0,'Not quite. Try again, or open the first step.']};
+
+/* ---------- question cards ---------- */
+const score={},cards=[];let tops=Object.keys(G);
+const KEY='sine-pc11-score';try{Object.assign(score,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const drawScore=()=>{$('score').innerHTML=Object.keys(G).map(t=>{const[a,b]=score[t]||[0,0];return`<div>${G[t].n}<b>${b?a+' of '+b:'Not tried'}</b><i style="--w:${b?100*a/b:0}%"></i></div>`}).join('');try{localStorage.setItem(KEY,JSON.stringify(score))}catch(e){}};
+const card=(id,t,seed,old)=>{const el=$(id),st=old||{t,seed,n:0,seen:0,won:0,val:'',fb:''};let q=make(st.t,st.seed);
+ const mark=w=>{const s=score[st.t]=score[st.t]||[0,0];if(!st.seen){st.seen=1;s[1]++}if(w&&!st.won&&st.n<q.steps.length){st.won=1;s[0]++}drawScore()};
+ const sol=()=>{const all=st.n>=q.steps.length;el.querySelector('ol').innerHTML=q.steps.slice(0,st.n).map(s=>'<li>'+R(s)+'</li>').join('');el.querySelector('.sol').innerHTML=all&&q.sol?q.sol:'';for(const k of['step','all'])el.querySelector(`[data-do=${k}]`).hidden=all;el.querySelector('[data-do=step]').textContent=st.n?'Next step':'Show first step'};
+ const draw=()=>{el.className='quiz';el.innerHTML=`<div><p class="tp">Practice: ${G[st.t].n}</p><p class="q">${R(q.q.replace(/<(?=360)/g,'&lt;'))}</p>${q.fig||''}<form class="row">${q.type==='pick'?q.opts.map((o,i)=>`<button type="button" data-o="${i}">${o}</button>`).join(''):`<input id="${id}-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='set'?'e.g. 20, 160':q.type==='exact'?'e.g. -3/5 or √7/4':q.unit==='°'?'Angle in degrees':'Answer in '+q.unit}">${q.type==='exact'?'<button type="button" data-do="root" aria-label="Insert square root sign">√</button>':''}<button type="submit">Check</button>`}</form><p class="fb" aria-live="polite">${st.fb}</p><div class="row"><button type="button" data-do="step"></button><button type="button" data-do="all">Show full solution</button><button type="button" class="b" data-do="new">New question</button></div></div><div><p class="ph">Solution steps appear here. Try it first, then open one step at a time.</p><ol class="st"></ol><div class="sol"></div></div>`;
+  const i=el.querySelector('input');if(i){i.value=st.val;i.oninput=()=>{st.val=i.value}}sol()};
+ const say=(r)=>{const p=el.querySelector('.fb');st.fb=(r[0]===1?'✓ ':'')+r[1];p.textContent=st.fb;if(r[0]>=0)mark(r[0]===1)};
+ el.onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v)say(check(q,v))};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!==undefined){[...b.parentNode.children].forEach(c=>c.setAttribute('aria-pressed',c===b));say(check(q,+b.dataset.o));return}
+  const d=b.dataset.do;if(d==='root'){const i=el.querySelector('input');i.setRangeText('√',i.selectionStart,i.selectionEnd,'end');st.val=i.value;i.focus()}
+  if(d==='step'||d==='all'){st.n=d==='all'?q.steps.length:st.n+1;if(st.n>=q.steps.length)mark(0);sol()}
+  if(d==='new'){const was=q.q;Object.assign(st,{n:0,seen:0,won:0,val:'',fb:''});do{st.seed=seedNow();q=make(st.t,st.seed)}while(q.q===was);draw();el.querySelector('[data-do=new]').focus({preventScroll:true})}};
+ draw();return st};
+const SEC=['soh','point','ref','exact','solve','law','amb'],START=[11,2,9,5,14,8,7];
+const topics=()=>{$('tops').innerHTML=Object.keys(G).map(t=>`<button type="button" data-t="${t}" aria-pressed="${tops.includes(t)}">${G[t].n}</button>`).join('')};
+$('tops').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(tops.includes(t)){if(tops.length>1)tops=tops.filter(x=>x!==t)}else tops.push(t);const y=scrollY;topics();$('tops').querySelector(`[data-t=${t}]`).focus({preventScroll:true});newSet()};
+let setSt=[];
+const newSet=old=>{const pool=[];while(pool.length<6)pool.push(...tops.map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));$('set').innerHTML=Array.from({length:6},(_,i)=>`<div id="set-${i}"></div>`).join('');setSt=Array.from({length:6},(_,i)=>old&&old[i]?card('set-'+i,0,0,old[i]):card('set-'+i,pool[i],seedNow()))};
+$('newset').onclick=()=>newSet();$('reset').onclick=()=>{for(const k in score)delete score[k];drawScore()};
+
+/* ---------- start, keeping work across page updates ---------- */
+let secSt=[];
+const start=d=>{d=d||{};if(d.W)Object.assign(W,d.W);if(d.tops)tops=d.tops;
+ for(const[i,k]of[['r-a','ra'],['r-h','rh'],['l-c','lc']])$(i).value=W[k];
+ hero();right();point();ref();ex();eq();law();amb();
+ secSt=SEC.map((t,i)=>card('q-'+t,t,START[i],d.sec&&d.sec[i]));topics();newSet(d.set);drawScore()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({W,tops,sec:secSt,set:setSt}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+self.sineTest={G,make,check,read};
+}
+</script>
+</body>
+</html>
